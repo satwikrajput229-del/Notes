@@ -1,0 +1,1468 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardPrep Notes | Class 10–12 Physics, Chemistry, Biology & Maths</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium">
+            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toastMessage">Notification</span>
+        </div>
+    </div>
+
+    <!-- Top Announcement Banner for Class 11 & 12 Students -->
+    <div class="bg-indigo-950 text-indigo-100 border-b border-indigo-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center text-xs sm:text-sm">
+            <p class="font-medium">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30 mr-1.5">Class 11 &amp; 12</span>
+                Class 11 &amp; 12 students: If you want notes, email me at
+                <a href="mailto:satwikrajput229@gmail.com?subject=Class%2011%20%2F%2012%20Study%20Notes%20Request" class="font-semibold text-white underline decoration-indigo-300 underline-offset-2 hover:text-amber-200 break-all">
+                    satwikrajput229@gmail.com
+                </a>
+            </p>
+            <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors shrink-0">
+                Copy Email
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-900 text-white flex items-center justify-center shadow-sm group-hover:bg-indigo-800 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-slate-900">BoardPrep<span class="text-indigo-700">Notes</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#home" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-indigo-900 hover:bg-slate-100 transition-colors">Home</a>
+                    <a href="#subjects" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-indigo-900 hover:bg-slate-100 transition-colors">Subjects</a>
+                    <a href="#notes" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-indigo-900 hover:bg-slate-100 transition-colors">Notes Preview</a>
+                    <a href="#contact" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-900 text-white hover:bg-indigo-800 transition-colors shadow-sm">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Home</a>
+            <a href="#subjects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Subjects</a>
+            <a href="#notes" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Notes Preview</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-indigo-900 bg-indigo-50">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative overflow-hidden bg-white border-b border-slate-200/70">
+            <div class="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:20px_20px] opacity-60 pointer-events-none"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+                <div class="max-w-3xl mx-auto text-center">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase bg-indigo-50 text-indigo-800 border border-indigo-100 mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+                        Class 10 • Class 11 • Class 12 Boards
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+                        Crisp, Exam-Ready <span class="text-indigo-900">Study Notes</span> for Science & Maths
+                    </h1>
+                    <p class="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                        Free, distraction-free revision notes, formulas, and key definitions designed specifically for Class 10 to Class 12 board exam students.
+                    </p>
+                    <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <a href="#notes" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-900 text-white font-semibold text-base shadow-md hover:bg-indigo-800 hover:shadow-lg transition-all">
+                            Explore Notes
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </a>
+                        <a href="#subjects" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-slate-100 text-slate-800 font-semibold text-base hover:bg-slate-200 transition-colors">
+                            Browse 4 Subjects
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subjects Section -->
+        <section id="subjects" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900">Core Board Subjects</h2>
+                <p class="mt-3 text-slate-600">Select a subject below to jump directly to its chapter summaries, formulas, and quick revision notes.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Physics Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Physics</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Laws of motion, optics, electricity, magnetism, and derivations simplified for quick recall.</p>
+                    </div>
+                    <button onclick="selectSubjectAndScroll('Physics')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-blue-50 text-blue-800 font-semibold text-sm hover:bg-blue-100 transition-colors flex items-center justify-center gap-1.5">
+                        View Physics Notes
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Chemistry Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal-300 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Chemistry</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Balanced equations, periodic trends, organic reactions, and physical chemistry formulas.</p>
+                    </div>
+                    <button onclick="selectSubjectAndScroll('Chemistry')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-teal-50 text-teal-800 font-semibold text-sm hover:bg-teal-100 transition-colors flex items-center justify-center gap-1.5">
+                        View Chemistry Notes
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Biology Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Biology</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Life processes, genetics, human physiology, cell biology, and high-yield NCERT definitions.</p>
+                    </div>
+                    <button onclick="selectSubjectAndScroll('Biology')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-emerald-50 text-emerald-800 font-semibold text-sm hover:bg-emerald-100 transition-colors flex items-center justify-center gap-1.5">
+                        View Biology Notes
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Mathematics Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Mathematics</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Trigonometry, algebra, calculus, probability, and theorem cheat sheets for fast solving.</p>
+                    </div>
+                    <button onclick="selectSubjectAndScroll('Maths')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-indigo-50 text-indigo-800 font-semibold text-sm hover:bg-indigo-100 transition-colors flex items-center justify-center gap-1.5">
+                        View Maths Notes
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Notes Preview Section -->
+        <section id="notes" class="py-16 sm:py-20 bg-white border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <h2 class="text-3xl font-bold tracking-tight text-slate-900">Interactive Notes Preview</h2>
+                        <p class="mt-2 text-slate-600">Switch classes and filter by subject to read sample board-exam revision sheets.</p>
+                    </div>
+
+                    <!-- Class Tabs -->
+                    <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200/80 self-start md:self-auto" role="tablist">
+                        <button onclick="setClass('10')" id="tab-10" class="class-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-900 shadow-sm">Class 10</button>
+                        <button onclick="setClass('11')" id="tab-11" class="class-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">Class 11</button>
+                        <button onclick="setClass('12')" id="tab-12" class="class-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">Class 12</button>
+                    </div>
+                </div>
+
+                <!-- Subject Filter Pills -->
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <button onclick="setSubject('All')" data-subject="All" class="subject-pill px-4 py-2 rounded-full text-sm font-medium transition-colors bg-indigo-900 text-white">All Subjects</button>
+                    <span id="subjectFilterContainer" class="contents"></span>
+                </div>
+
+                <!-- Notes Grid (Populated via JS) -->
+                <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Dynamic note cards appear here -->
+                </div>
+
+                <!-- Helper callout showing how easy it is to add more notes -->
+                <div class="mt-10 rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-6 text-center">
+                    <p class="text-sm font-medium text-slate-700">More chapters will come based on response! You can also add new chapters inside the <code class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900 font-mono text-xs">notesData</code> list in the code.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
+                <!-- Left Info Column -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div>
+                        <h2 class="text-3xl font-bold tracking-tight text-slate-900">Get in Touch</h2>
+                        <p class="mt-3 text-slate-600 leading-relaxed">
+                            Have a request for a specific chapter, found a typo, or want to collaborate on study notes? Reach out directly via email.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-800 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Email Address</p>
+                                <a href="mailto:satwikrajput229@gmail.com" class="block mt-1 text-base font-semibold text-indigo-900 hover:underline break-all">
+                                    satwikrajput229@gmail.com
+                                </a>
+                            </div>
+                        </div>
+
+                        <button onclick="copyEmail()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            Copy Email
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Contact Form Column -->
+                <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <h3 class="text-xl font-bold text-slate-900 mb-1">Request a Chapter or Send Feedback</h3>
+                    <p class="text-sm text-slate-500 mb-6">Fill out this quick form and we'll get back to you.</p>
+                    
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-700 mb-1.5">Your Name</label>
+                                <input type="text" id="name" required placeholder="e.g. Aarav Kumar" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow">
+                            </div>
+                            <div>
+                                <label for="studentClass" class="block text-sm font-medium text-slate-700 mb-1.5">Class</label>
+                                <select id="studentClass" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow">
+                                    <option value="Class 10">Class 10</option>
+                                    <option value="Class 11">Class 11</option>
+                                    <option value="Class 12">Class 12</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subjectSelect" class="block text-sm font-medium text-slate-700 mb-1.5">Subject</label>
+                            <select id="subjectSelect" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow">
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="General Feedback">General Feedback</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-700 mb-1.5">Message / Chapter Request</label>
+                            <textarea id="message" rows="4" required placeholder="Which chapter notes or formulas would you like added next?" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-indigo-900 text-white font-semibold text-sm hover:bg-indigo-800 shadow-sm transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Full-Chapter Reader Modal -->
+    <div id="readerModal" class="fixed inset-0 z-50 hidden" aria-labelledby="modalTitle" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeReaderModal()"></div>
+        
+        <!-- Modal Container -->
+        <div class="fixed inset-0 z-10 overflow-y-auto p-3 sm:p-6 flex items-start sm:items-center justify-center">
+            <div class="relative bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+                <!-- Modal Header -->
+                <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-5 sm:px-8 py-4 flex items-start justify-between gap-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span id="modalBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border"></span>
+                            <span id="modalTag" class="text-xs font-medium text-slate-500"></span>
+                        </div>
+                        <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">Chapter Title</h2>
+                    </div>
+                    <button onclick="closeReaderModal()" aria-label="Close reader" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Modal Body (Scrollable) -->
+                <div id="modalBody" class="px-5 sm:px-8 py-6 overflow-y-auto space-y-6 text-slate-700 leading-relaxed">
+                    <!-- Dynamic rich chapter content injected here -->
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+                    <span class="text-xs font-medium text-slate-500">BoardPrep Notes • Class 10–12 CBSE</span>
+                    <button onclick="closeReaderModal()" class="px-5 py-2 rounded-xl bg-indigo-900 text-white text-sm font-semibold hover:bg-indigo-800 transition-colors">
+                        Done Reading
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-white font-bold">
+                <span>BoardPrep<span class="text-indigo-400">Notes</span></span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-sm">
+                <a href="#home" class="hover:text-white transition-colors">Home</a>
+                <a href="#subjects" class="hover:text-white transition-colors">Subjects</a>
+                <a href="#notes" class="hover:text-white transition-colors">Notes</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+            <p class="text-xs text-slate-500">&copy; 2026 BoardPrep Notes. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample Study Notes Database (Easily add more chapters here!)
+        const notesData = [
+            // CLASS 10 — DETAILED FEATURED CHAPTERS
+            {
+                id: 'class10-real-numbers',
+                classLevel: '10',
+                subject: 'Maths',
+                chapter: 'Chapter 1: Real Numbers',
+                tag: 'Complete Detailed Notes',
+                featured: true,
+                summary: 'Complete CBSE Board revision notes covering Fundamental Theorem of Arithmetic, HCF & LCM (with comparison table), ending-digit checks, irrationality proofs, mini-points & exam traps.',
+                points: [
+                    '🔢 Number Types & Fundamental Theorem of Arithmetic (Unique Prime Factorization)',
+                    '🧮 HCF & LCM via Prime Factorization + Product Rule (only for two numbers)',
+                    '🛑 Co-Prime Numbers & Ending-Digit Checks (Why 6ⁿ never ends in 0)',
+                    '📐 Proof of Irrationality (√2, √3, √5) & Rational/Irrational Operations'
+                ],
+                fullContent: `
+                    <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-4 text-sm text-indigo-950">
+                        <p class="font-semibold mb-1">📌 What are Real Numbers?</p>
+                        <p>Real numbers (ℝ) include all <strong>rational numbers</strong> (can be written as p/q, q ≠ 0, terminating or non-terminating repeating decimals) and <strong>irrational numbers</strong> (cannot be written as p/q, non-terminating non-repeating decimals like √2, √3, √5, π).</p>
+                    </div>
+
+                    <!-- Section 1: Number Types & Fundamental Theorem of Arithmetic -->
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🔢</span> 1. Types of Numbers &amp; Fundamental Theorem of Arithmetic
+                        </h3>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5 text-sm sm:text-base">
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>Natural (N):</strong> {1, 2, 3, ...} &nbsp;|&nbsp; <strong>Whole (W):</strong> {0, 1, 2, ...} &nbsp;|&nbsp; <strong>Integers (Z):</strong> {..., −2, −1, 0, 1, 2, ...}</li>
+                                <li><strong>Prime Numbers:</strong> Have exactly two distinct factors (1 and itself), e.g., 2, 3, 5, 7, 11.</li>
+                                <li><strong>Composite Numbers:</strong> Have more than two factors (can be expressed as a product of primes), e.g., 4, 6, 8, 9, 12.</li>
+                                <li><strong>Fundamental Theorem of Arithmetic (FTA):</strong> Every composite number can be expressed (factorized) as a product of primes, and this factorization is <strong>unique</strong>, apart from the order of its prime factors.</li>
+                            </ul>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li><strong>2</strong> is the only even prime number.</li>
+                                    <li>Factor trees and prime division both yield the exact same prime powers.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li><strong>1 is neither prime nor composite.</strong></li>
+                                    <li><strong>0</strong> is an integer, not a natural number.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 2: HCF & LCM -->
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🧮</span> 2. HCF &amp; LCM via Prime Factorization
+                        </h3>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5 text-sm sm:text-base">
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>HCF (Highest Common Factor):</strong> Product of the <strong>smallest power</strong> of each <em>common</em> prime factor.</li>
+                                <li><strong>LCM (Lowest Common Multiple):</strong> Product of the <strong>greatest power</strong> of each prime factor involved in the numbers.</li>
+                                <li><strong>Golden Formula (ONLY for two positive integers a and b):</strong><br>
+                                    <code class="inline-block mt-1 bg-white px-3 py-1 rounded border border-slate-200 text-indigo-900 font-semibold">HCF(a, b) × LCM(a, b) = a × b</code>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- HCF vs LCM Comparison Table -->
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-indigo-900 text-white">
+                                        <th class="px-4 py-2.5 font-semibold">Feature</th>
+                                        <th class="px-4 py-2.5 font-semibold">HCF</th>
+                                        <th class="px-4 py-2.5 font-semibold">LCM</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">Full Form</td>
+                                        <td class="px-4 py-2.5">Highest Common Factor</td>
+                                        <td class="px-4 py-2.5">Lowest Common Multiple</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">Prime Power Rule</td>
+                                        <td class="px-4 py-2.5">Smallest power of <strong>common</strong> primes</td>
+                                        <td class="px-4 py-2.5">Greatest power of <strong>all</strong> primes</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">Relative Size</td>
+                                        <td class="px-4 py-2.5">≤ smallest given number</td>
+                                        <td class="px-4 py-2.5">≥ largest given number</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">Word Problem Clue</td>
+                                        <td class="px-4 py-2.5">Equal groups, maximum size, cutting</td>
+                                        <td class="px-4 py-2.5">Meeting again, ringing together, cycles</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li>HCF always divides LCM completely without remainder.</li>
+                                    <li>For two co-prime numbers, HCF = 1 and LCM = a × b.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li><strong>HCF × LCM = a × b</strong> applies <strong>ONLY to two numbers</strong>—never use it directly for three numbers (p, q, r)!</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 3: Co-Prime Numbers & Ending-Digit Checks -->
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🛑</span> 3. Co-Prime Numbers &amp; Divisibility / Ending-Digit Checks
+                        </h3>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5 text-sm sm:text-base">
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>Co-Prime Numbers:</strong> Two integers whose HCF is <strong>1</strong> (they don’t need to be prime themselves, e.g., 8 and 9 are co-prime).</li>
+                                <li><strong>Ending in 0 Check:</strong> A number <em>n</em> can end with the digit <strong>0</strong> only if its prime factorization contains <strong>both 2 and 5</strong> (i.e., divisible by 10).</li>
+                                <li><strong>Example (6ⁿ):</strong> Since 6ⁿ = (2 × 3)ⁿ = 2ⁿ × 3ⁿ, its only prime factors are 2 and 3. Because <strong>5 is absent</strong>, by the Fundamental Theorem of Arithmetic, <strong>6ⁿ can never end with the digit 0</strong> for any natural number n.</li>
+                            </ul>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li><strong>12ⁿ</strong> also never ends in 0 (factors: 2²ⁿ × 3ⁿ, no 5).</li>
+                                    <li><strong>10ⁿ</strong> ends in 0 because it has both 2ⁿ and 5ⁿ.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li>Don’t just say "6ⁿ isn’t divisible by 10"—explicitly cite <strong>uniqueness of prime factorization</strong> and lack of factor 5.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Proof of Irrationality -->
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>📐</span> 4. Proof of Irrationality &amp; Rational/Irrational Rules
+                        </h3>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5 text-sm sm:text-base">
+                            <p><strong>Theorem (Prime Divisibility):</strong> If prime <em>p</em> divides a², then <em>p</em> divides <em>a</em> (where <em>a</em> is a positive integer).</p>
+                            <p><strong>Proof by Contradiction (√2, √3, √5):</strong></p>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li>Assume √p is rational, so √p = a/b where a, b are integers, b ≠ 0, and <strong>HCF(a, b) = 1</strong> (co-prime).</li>
+                                <li>Square both sides: p·b² = a² ⇒ p divides a² ⇒ p divides a. Write a = p·k.</li>
+                                <li>Substitute: p·b² = p²k² ⇒ b² = p·k² ⇒ p divides b². Thus p divides both a and b.</li>
+                                <li>This contradicts HCF(a, b) = 1. Hence <strong>√2, √3, √5 are irrational</strong>.</li>
+                            </ol>
+                            <ul class="list-disc pl-5 space-y-1.5 pt-2">
+                                <li><strong>Rational ± Irrational</strong> = Irrational (e.g., 5 − √3).</li>
+                                <li><strong>Non-zero Rational ×/÷ Irrational</strong> = Irrational (e.g., 3√2, √5/2).</li>
+                                <li><strong>Irrational ±/×/÷ Irrational</strong> = <em>Can be either</em> (e.g., √2 + (−√2) = 0 is rational; √2 × √2 = 2 is rational; √2 × √3 = √6 is irrational).</li>
+                            </ul>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li>For 2-mark questions like 3 + 2√5, isolate √5 = (a − 3b)/(2b) and use the already-known irrationality of √5.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li>Always state <strong>coprime integers (HCF = 1)</strong> and <strong>b ≠ 0</strong> at the start of the contradiction proof.</li>
+                                    <li>Never claim "sum of two irrationals is always irrational."</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                `
+            },
+            {
+                id: 'class10-life-processes',
+                classLevel: '10',
+                subject: 'Science',
+                chapter: 'Chapter 5: Life Processes',
+                tag: 'Complete Detailed Notes',
+                featured: true,
+                summary: 'Complete CBSE Board revision notes covering Nutrition, Respiration, Transportation (with Arteries vs Veins table), Excretion, mini-points & exam traps.',
+                points: [
+                    '🥗 Nutrition: Autotrophic (photosynthesis) & Heterotrophic + Human Digestion',
+                    '🫁 Respiration: Aerobic, Anaerobic, Lactic Acid & Human Respiratory Tract',
+                    '🩸 Transportation: Double Circulation, Arteries vs Veins & Xylem/Phloem',
+                    '🧫 Excretion: Nephron ultrafiltration, Haemodialysis & Plant Excretion'
+                ],
+                fullContent: `
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 text-sm text-emerald-950">
+                        <p class="font-semibold mb-1">📌 What are Life Processes?</p>
+                        <p>Life processes are the maintenance functions performed by living organisms—even while resting or sleeping—to keep cells repaired and energy flowing. The four core processes are <strong>Nutrition, Respiration, Transportation, and Excretion</strong>.</p>
+                    </div>
+
+                    <!-- Section 1: Nutrition -->
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🥗</span> 1. Nutrition
+                        </h3>
+                        <p class="text-sm sm:text-base">Nutrition is the intake and utilization of nutrients for energy, growth, and tissue repair.</p>
+
+                        <div class="space-y-3 text-sm sm:text-base">
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Autotrophic Nutrition</h4>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Photosynthesis Equation:</strong> <code class="bg-white px-2 py-0.5 rounded border border-slate-200 text-emerald-800 font-semibold">6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O</code> (in presence of sunlight &amp; chlorophyll).</li>
+                                    <li><strong>3 Events of Photosynthesis:</strong>
+                                        <ol class="list-decimal pl-5 mt-1 space-y-1 text-slate-700">
+                                            <li>Absorption of light energy by chlorophyll.</li>
+                                            <li>Conversion of light energy to chemical energy &amp; splitting of water molecules.</li>
+                                            <li>Reduction of CO₂ to carbohydrates.</li>
+                                        </ol>
+                                    </li>
+                                    <li><strong>Stomata &amp; Guard Cells:</strong> Tiny pores on leaves; guard cells swell with water to open and shrink to close them.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Heterotrophic Nutrition</h4>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Holozoic:</strong> Ingestion &amp; internal digestion (e.g., <em>Amoeba</em> via pseudopodia, humans).</li>
+                                    <li><strong>Saprophytic:</strong> External breakdown of dead/decaying matter (e.g., fungi, yeast).</li>
+                                    <li><strong>Parasitic:</strong> Feeds on/in a living host without immediately killing it (e.g., <em>Cuscuta</em>, ticks, tapeworm).</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Human Digestive System</h4>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Mouth:</strong> Salivary amylase breaks down starch → maltose; tongue mixes food.</li>
+                                    <li><strong>Stomach:</strong> Gastric glands release <strong>HCl</strong> (acidic medium + kills microbes), <strong>pepsin</strong> (proteins → peptides), and <strong>mucus</strong> (protects lining).</li>
+                                    <li><strong>Small Intestine:</strong> Main site of complete digestion &amp; absorption. Receives <strong>bile</strong> from liver (emulsifies fats &amp; makes medium alkaline) and <strong>pancreatic juice</strong> (trypsin, amylase, lipase). <strong>Villi</strong> maximize absorption area.</li>
+                                    <li><strong>Large Intestine:</strong> Absorbs excess water; egests waste via anus.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li>Desert plants take up CO₂ at night and complete the cycle during the day.</li>
+                                    <li>Bile has no digestive enzymes yet is vital for fat digestion.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li><strong>Pepsin</strong> needs an <strong>acidic</strong> medium; <strong>trypsin</strong> needs an <strong>alkaline</strong> medium.</li>
+                                    <li><strong>Peristalsis</strong> happens along the entire gut, not just the oesophagus.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 2: Respiration -->
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🫁</span> 2. Respiration
+                        </h3>
+                        <p class="text-sm sm:text-base">Respiration breaks down glucose to release usable cellular energy in the form of <strong>ATP</strong>.</p>
+
+                        <div class="space-y-3 text-sm sm:text-base">
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Cellular Breakdown Pathways</h4>
+                                <p class="mb-2 text-slate-700"><strong>Step 1 (Cytoplasm):</strong> Glucose (6C) → Pyruvate (3C)</p>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Aerobic (with O₂, mitochondria):</strong> CO₂ + H₂O + high ATP.</li>
+                                    <li><strong>Anaerobic in yeast (no O₂):</strong> Ethanol + CO₂ + small ATP (fermentation).</li>
+                                    <li><strong>Lack of O₂ in human muscles:</strong> Lactic acid + small ATP → muscle cramps.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Human Respiratory Tract &amp; Plants vs Animals</h4>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Pathway:</strong> Nostrils → Pharynx → Larynx → Trachea (cartilage rings prevent collapse) → Bronchi → Bronchioles → <strong>Alveoli</strong> (thin-walled sacs with dense capillaries for gas exchange).</li>
+                                    <li><strong>Plants vs Animals:</strong> Plants exchange gases via stomata and lenticels; terrestrial animals need a larger surface area &amp; respiratory pigment (<strong>haemoglobin</strong> in RBCs).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li>Rings of cartilage prevent collapse when air pressure drops.</li>
+                                    <li>Residual volume in lungs keeps gas exchange continuous.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li><strong>Breathing</strong> (physical) is not identical to <strong>respiration</strong> (biochemical ATP release).</li>
+                                    <li>Muscle cramps come from <strong>lactic acid</strong>, not ethanol.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 3: Transportation -->
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🩸</span> 3. Transportation
+                        </h3>
+
+                        <div class="space-y-3 text-sm sm:text-base">
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Human Circulatory System (Double Circulation)</h4>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Pulmonary Circulation:</strong> Right ventricle → Lungs → Left atrium.</li>
+                                    <li><strong>Systemic Circulation:</strong> Left ventricle → Body → Right atrium.</li>
+                                    <li><strong>Left ventricle</strong> has the thickest wall (pumps blood at high pressure to the whole body).</li>
+                                    <li><strong>Valves</strong> prevent backflow; <strong>platelets</strong> clot blood; <strong>lymph</strong> returns tissue fluid and fats.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Arteries vs Veins Table -->
+                            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                                <table class="w-full text-left text-sm border-collapse">
+                                    <thead>
+                                        <tr class="bg-indigo-900 text-white">
+                                            <th class="px-4 py-2.5 font-semibold">Feature</th>
+                                            <th class="px-4 py-2.5 font-semibold">Arteries</th>
+                                            <th class="px-4 py-2.5 font-semibold">Veins</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 bg-white">
+                                        <tr>
+                                            <td class="px-4 py-2.5 font-semibold text-slate-900">Flow Direction</td>
+                                            <td class="px-4 py-2.5">Away from heart</td>
+                                            <td class="px-4 py-2.5">Towards heart</td>
+                                        </tr>
+                                        <tr class="bg-slate-50/70">
+                                            <td class="px-4 py-2.5 font-semibold text-slate-900">Walls &amp; Pressure</td>
+                                            <td class="px-4 py-2.5">Thick, elastic; high pressure</td>
+                                            <td class="px-4 py-2.5">Thinner; low pressure</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-2.5 font-semibold text-slate-900">Valves</td>
+                                            <td class="px-4 py-2.5">Absent (except semilunar)</td>
+                                            <td class="px-4 py-2.5">Present</td>
+                                        </tr>
+                                        <tr class="bg-slate-50/70">
+                                            <td class="px-4 py-2.5 font-semibold text-slate-900">Typical Blood</td>
+                                            <td class="px-4 py-2.5">Oxygenated <em>(except pulmonary artery)</em></td>
+                                            <td class="px-4 py-2.5">Deoxygenated <em>(except pulmonary vein)</em></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Transport in Plants</h4>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Xylem:</strong> Water &amp; minerals upward via root pressure + transpiration pull (mostly dead tracheids/vessels).</li>
+                                    <li><strong>Phloem:</strong> Food (sucrose) &amp; amino acids bidirectionally via translocation using ATP (living sieve tubes + companion cells).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li>Transpiration cools leaves and pulls water upward.</li>
+                                    <li>Translocation in phloem requires ATP.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li>Never define arteries solely as "oxygenated" or veins as "deoxygenated"—always state the <strong>pulmonary exceptions</strong>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Excretion -->
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🧫</span> 4. Excretion
+                        </h3>
+
+                        <div class="space-y-3 text-sm sm:text-base">
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Human Excretory System:</strong> Pair of kidneys → Ureters → Urinary bladder → Urethra.</li>
+                                    <li><strong>Nephron:</strong> Glomerulus + Bowman's capsule (<strong>ultrafiltration</strong>); Tubular part (<strong>selective reabsorption</strong> of glucose, amino acids, salts, water).</li>
+                                    <li><strong>Haemodialysis:</strong> Artificial kidney filtering blood outside the body (no tubular reabsorption).</li>
+                                    <li><strong>Excretion in Plants:</strong> O₂ from photosynthesis, excess water via transpiration, wastes in vacuoles/fallen leaves, resins/gums in old xylem, some released into soil.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li>Filtration happens at the glomerulus; reabsorption saves useful molecules before urine leaves.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li><strong>Defecation</strong> (egestion of undigested food) is <strong>not excretion</strong> (removal of metabolic waste).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                `
+            },
+            // CLASS 10 — STARTER CHAPTERS FOR SCIENCE, MATHS, ENGLISH, HINDI & SOCIAL SCIENCE
+            {
+                id: 'class10-science-electricity',
+                classLevel: '10',
+                subject: 'Science',
+                chapter: 'Chapter 12: Electricity (Starter)',
+                tag: 'Starter Notes',
+                summary: 'Quick starter sheet on Ohm’s Law, series/parallel resistance, and electric power.',
+                points: [
+                    '⚡ Ohm’s Law: V = I × R',
+                    '🔗 Series: R = R₁ + R₂ + R₃  |  Parallel: 1/R = 1/R₁ + 1/R₂',
+                    '⚠️ Trap: Ammeter is always connected in series; Voltmeter in parallel.'
+                ],
+                fullContent: `
+                    <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-4 text-sm text-cyan-950">
+                        <p class="font-semibold mb-1">⚡ Starter Notes: Electricity</p>
+                        <p>Full detailed notes coming soon—here are the board essentials for quick revision.</p>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+                        <li><strong>Ohm’s Law:</strong> V = I × R (at constant temperature).</li>
+                        <li><strong>Heating Effect (Joule’s Law):</strong> H = I²Rt.</li>
+                        <li><strong>Commercial Unit:</strong> 1 kWh = 3.6 × 10⁶ J.</li>
+                    </ul>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+                        <strong>⚠️ Exam Trap:</strong> Doubling a wire’s length doubles R; stretching it to double length quadruples (4×) R.
+                    </div>
+                `
+            },
+            {
+                id: 'class10-maths-trigonometry',
+                classLevel: '10',
+                subject: 'Maths',
+                chapter: 'Chapter 8: Introduction to Trigonometry (Starter)',
+                tag: 'Starter Notes',
+                summary: 'Fundamental trigonometric identities and standard angle reminders.',
+                points: [
+                    '📐 sin²θ + cos²θ = 1',
+                    '📐 1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ',
+                    '⚠️ Trap: sin(A + B) ≠ sin A + sin B.'
+                ],
+                fullContent: `
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-sm text-indigo-950">
+                        <p class="font-semibold mb-1">📐 Starter Notes: Introduction to Trigonometry</p>
+                        <p>Core identities and board exam reminders for right-angled triangles.</p>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+                        <li><strong>Ratios:</strong> sin θ = P/H, cos θ = B/H, tan θ = P/B.</li>
+                        <li><strong>Identities:</strong> sin²θ + cos²θ = 1, sec²θ − tan²θ = 1, cosec²θ − cot²θ = 1.</li>
+                    </ul>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+                        <strong>⚠️ Exam Trap:</strong> Trigonometric ratios depend only on angle θ, not on the size of the right triangle.
+                    </div>
+                `
+            },
+            {
+                id: 'class10-english-letter-to-god',
+                classLevel: '10',
+                subject: 'English',
+                chapter: 'First Flight: A Letter to God (by G.L. Fuentes)',
+                tag: 'Complete Detailed Notes',
+                featured: true,
+                summary: 'Detailed CBSE Board notes on Lencho’s faith, the hailstorm twist, the postmaster’s charity, ending irony, mini-points & exam traps.',
+                points: [
+                    '✉️ Plot & Setting: Crest-of-a-low-hill farm, corn harvest, hailstorm devastation & letter to God',
+                    '🤝 Postmaster’s Empathy: Collects 70 pesos (with "a gesture of charity") to keep faith alive',
+                    '🎭 Climax Irony: Lencho calls the helpers "a bunch of crooks" over the missing 30 pesos',
+                    '⚠️ Exam Traps: Distinguish naive faith from irony; avoid saying God literally mailed cash'
+                ],
+                fullContent: `
+                    <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+                        <p class="font-semibold mb-1">📚 Author &amp; Core Idea</p>
+                        <p>Written by <strong>G.L. Fuentes</strong>, <em>A Letter to God</em> explores <strong>unshakeable faith</strong>, human compassion, and <strong>situational/dramatic irony</strong> through Lencho, a hardworking corn farmer.</p>
+                    </div>
+
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🌧️</span> 1. Plot Summary &amp; Turning Points
+                        </h3>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm sm:text-base">
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>Hope for Rain:</strong> Lencho’s ripe cornfield on the crest of a low hill needs a downpour; he calls raindrops "new coins" (dimes = 10-cent pieces, nickels = 5-cent pieces).</li>
+                                <li><strong>The Hailstorm:</strong> Wind turns into huge hailstones that bury the valley like salt—leaving <em>not a leaf</em> on the trees and zero harvest.</li>
+                                <li><strong>The Letter:</strong> Lencho writes to God asking for <strong>100 pesos</strong> to sow again and survive until the next crop.</li>
+                                <li><strong>The Postmaster’s Act:</strong> Amused at first, the amiable postmaster decides to answer the letter to preserve faith; he gives part of his salary and collects <strong>70 pesos</strong> from employees and friends, signing it <em>"God"</em>.</li>
+                                <li><strong>The Irony:</strong> Unsurprised by the money, Lencho gets angry finding only 70 pesos and mails a second letter asking God not to send the rest via mail because the post office staff are <em>"a bunch of crooks"</em>.</li>
+                            </ul>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li><strong>Metaphor:</strong> Raindrops = coins; hailstones = frozen pearls (then ruin).</li>
+                                    <li><strong>Tone shift:</strong> Hopeful → Devastated → Compassionate → Ironic.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li>Don’t state that God literally sent the 70 pesos.</li>
+                                    <li>Remember the exact amount: <strong>asked 100</strong>, <strong>received 70</strong>, <strong>short by 30</strong>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🎭</span> 2. Character Sketches &amp; Themes
+                        </h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-indigo-900 text-white">
+                                        <th class="px-4 py-2.5 font-semibold">Character</th>
+                                        <th class="px-4 py-2.5 font-semibold">Key Traits</th>
+                                        <th class="px-4 py-2.5 font-semibold">Role in Story</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">Lencho</td>
+                                        <td class="px-4 py-2.5">Ox-like worker, deeply faithful, literal-minded, ungrateful in accusation</td>
+                                        <td class="px-4 py-2.5">Drives the faith motif and creates the final irony</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">Postmaster</td>
+                                        <td class="px-4 py-2.5">Amiable, fat, empathetic, generous leader</td>
+                                        <td class="px-4 py-2.5">Represents real-world human goodness</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li><strong>Themes:</strong> Faith vs. cynicism, generosity of strangers, irony of misjudgment.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li>In value-based questions, defend the post office workers’ honesty—never endorse Lencho’s insult.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                `
+            },
+            {
+                id: 'class10-hindi-netaji',
+                classLevel: '10',
+                subject: 'Hindi',
+                chapter: 'क्षितिज: नेताजी का चश्मा (स्वयं प्रकाश)',
+                tag: 'Complete Detailed Notes',
+                featured: true,
+                summary: 'विस्तृत बोर्ड नोट्स: सारांश, कैप्टन चश्मेवाले का चरित्र, पानवाले का व्यंग्य, सरकंडे का चश्मा, मुख्य बिंदु व परीक्षा सावधानियाँ।',
+                points: [
+                    '🇮🇳 मुख्य भाव: देशभक्ति केवल बड़े बलिदानों से नहीं, साधारण नागरिकों के कर्मों से दिखती है',
+                    '👓 कैप्टन: फ़ौज में न होते हुए भी नेताजी की मूर्ति को हर दिन नया चश्मा पहनाता था',
+                    '💬 व्यंग्य: पानवाला मज़ाक उड़ाता है, पर कैप्टन की मृत्यु पर भावुक भी होता है',
+                    '⚠️ Exam Traps: कैप्टन को ‘पागल’ न मानें; मूर्तिकार की लाचारी व अंतिम दृश्य का अर्थ स्पष्ट लिखें'
+                ],
+                fullContent: `
+                    <div class="bg-orange-50/80 border border-orange-200 rounded-xl p-4 text-sm text-orange-950">
+                        <p class="font-semibold mb-1">📖 लेखक व मूल संवेदना</p>
+                        <p><strong>स्वयं प्रकाश</strong> द्वारा रचित <em>‘नेताजी का चश्मा’</em> देश के करोड़ों सामान्य नागरिकों की <strong>मौन और सच्ची देशभक्ति</strong> को उजागर करता है, साथ ही समाज की संवेदनहीनता पर व्यंग्य करता है।</p>
+                    </div>
+
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🏛️</span> 1. कहानी के मुख्य बिंदु व घटनाक्रम
+                        </h3>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm sm:text-base">
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>मूर्ति की विशेषता:</strong> कस्बे के चौराहे पर संगमरमर की नेताजी सुभाषचंद्र बोस की मूर्ति थी, पर उस पर <strong>पत्थर का चश्मा नहीं था</strong> (मूर्तिकार मास्टर मोतीलाल समय-सीमा या बजट के कारण चूक गया था)।</li>
+                                <li><strong>कैप्टन चश्मेवाला:</strong> एक बूढ़ा, मरियल-सा फेरीवाला मूर्ति को अपना चश्मा पहनाता था और ग्राहक आने पर उसे उतारकर नया चश्मा लगा देता था।</li>
+                                <li><strong>पानवाले की भूमिका:</strong> पानवाला मोटा, खुशमिज़ाज और व्यंग्यपूर्ण था; पहले उसने कैप्टन को ‘लँगड़ा-पागल’ कहा, पर कैप्टन की मृत्यु के बाद उसकी आँखें भर आईं।</li>
+                                <li><strong>अंतिम दृश्य (सरकंडे का चश्मा):</strong> कैप्टन के निधन के बाद हालदार साहब ने मूर्ति पर <strong>सरकंडे (घास/डंठल) का बना छोटा चश्मा</strong> देखा—इससे यह आशा जगी कि नई पीढ़ी में देशभक्ति जीवित है।</li>
+                            </ul>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 याद रखने योग्य मिनी-पॉइंट्स</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li><strong>प्रतीक:</strong> चश्मा = आदर्श, सम्मान व जीवित राष्ट्रप्रेम।</li>
+                                    <li><strong>संदेश:</strong> ‘तुम मुझे ख़ून दो…’ का अर्थ केवल नारे नहीं, ज़िम्मेदारी निभाना है।</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE परीक्षा सावधानियाँ (Exam Traps)</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li>कैप्टन को सचमुच ‘पागल’ लिखने की भूल न करें।</li>
+                                    <li>हालदार साहब के भावुक होने का कारण केवल चश्मा नहीं, <strong>बच्चों की देशभक्ति</strong> थी।</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>🎭</span> 2. पात्र-चित्रण (संक्षेप में)
+                        </h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-indigo-900 text-white">
+                                        <th class="px-4 py-2.5 font-semibold">पात्र</th>
+                                        <th class="px-4 py-2.5 font-semibold">विशेषताएँ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">कैप्टन</td>
+                                        <td class="px-4 py-2.5">स्वाभिमानी, संवेदनशील, देशभक्त फेरीवाला; शहीदों का सम्मान करने वाला</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">हालदार साहब</td>
+                                        <td class="px-4 py-2.5">जागरूक नागरिक, कला व देशप्रेम के पारखी, भावुक पर्यवेक्षक</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">पानवाला</td>
+                                        <td class="px-4 py-2.5">सूचना-वाहक, व्यंग्यभाषी, भीतर से संवेदनशील</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                `
+            },
+            {
+                id: 'class10-sst-nationalism-india',
+                classLevel: '10',
+                subject: 'Social Science',
+                chapter: 'History: Nationalism in India',
+                tag: 'Complete Detailed Notes',
+                featured: true,
+                summary: 'Complete CBSE Board notes covering Swadeshi/Rowlatt context, Non-Cooperation, Civil Disobedience, Quit India backdrop, key dates, acts, mini-points & exam traps.',
+                points: [
+                    '✊ Mass Movements: Non-Cooperation (1920–22) & Civil Disobedience (1930–34) + Swadeshi/Quit India context',
+                    '📜 Key Acts & Pacts: Rowlatt Act (1919), Poona Pact (1932), Gandhi-Irwin Pact (1931)',
+                    '🗓️ High-Yield Dates: Jallianwala Bagh (13 Apr 1919), Dandi March (12 Mar 1930), Quit India (Aug 1942)',
+                    '⚠️ Exam Traps: Chauri Chaura withdrew NCO (not CDM); Nagpur vs Calcutta sessions; separate electorates debate'
+                ],
+                fullContent: `
+                    <div class="bg-purple-50/80 border border-purple-200 rounded-xl p-4 text-sm text-purple-950">
+                        <p class="font-semibold mb-1">🌍 Big Picture</p>
+                        <p>In India, modern nationalism grew closely with the <strong>anti-colonial movement</strong>, uniting peasants, tribals, workers, industrialists, and women—while also revealing tensions over caste, class, and representation.</p>
+                    </div>
+
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>📜</span> 1. Early Stirrings, Swadeshi Context &amp; Rowlatt Satyagraha
+                        </h3>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm sm:text-base">
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>Swadeshi Context:</strong> Earlier Swadeshi/boycott traditions (post-1905 Partition of Bengal) laid early groundwork for economic self-reliance and national symbols.</li>
+                                <li><strong>WWI Impact:</strong> War loans, forced recruitment, price hikes, crop failures, and influenza epidemic fueled mass anger.</li>
+                                <li><strong>Satyagraha &amp; Acts:</strong> Champaran (1917), Kheda (1917), Ahmedabad (1918); <strong>Rowlatt Act (1919)</strong> allowed detention without trial → <strong>Jallianwala Bagh massacre (13 April 1919)</strong>.</li>
+                                <li><strong>Khilafat Link:</strong> Ali brothers teamed with Gandhiji to bring Hindu-Muslim unity into a single mass front.</li>
+                            </ul>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li><strong>Satyagraha</strong> = truth + non-violence (passive, not weak).</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li>Rowlatt Satyagraha was primarily <strong>urban</strong>; NCO and CDM expanded deeply into countryside.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span>✊</span> 2. Non-Cooperation, Civil Disobedience &amp; Quit India Context
+                        </h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-indigo-900 text-white">
+                                        <th class="px-4 py-2.5 font-semibold">Movement / Event</th>
+                                        <th class="px-4 py-2.5 font-semibold">Year</th>
+                                        <th class="px-4 py-2.5 font-semibold">Core Feature / Outcome</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">Non-Cooperation (NCO)</td>
+                                        <td class="px-4 py-2.5">1920–1922</td>
+                                        <td class="px-4 py-2.5">Boycott of titles, schools, courts, foreign cloth; called off after <strong>Chauri Chaura</strong></td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">Purna Swaraj &amp; Salt March</td>
+                                        <td class="px-4 py-2.5">Dec 1929 / Mar 1930</td>
+                                        <td class="px-4 py-2.5">Lahore Congress demand; 240-mile Dandi march broke salt law</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">Gandhi-Irwin &amp; Poona Pact</td>
+                                        <td class="px-4 py-2.5">1931 / 1932</td>
+                                        <td class="px-4 py-2.5">CDM paused for Round Table; Poona Pact gave reserved seats (not separate electorates)</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="px-4 py-2.5 font-semibold text-slate-900">Quit India (Context)</td>
+                                        <td class="px-4 py-2.5">Aug 1942</td>
+                                        <td class="px-4 py-2.5">WWII &amp; Cripps failure backdrop; <em>"Do or Die"</em> mass push toward independence</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <p class="font-bold text-blue-900 mb-1">💡 Mini-Points to Remember</p>
+                                <ul class="list-disc pl-4 space-y-1 text-blue-950">
+                                    <li><strong>NCO</strong> = refuse to cooperate. <strong>CDM</strong> = actively break colonial laws (salt, forest, chowkidari taxes).</li>
+                                    <li><strong>Sense of Collective Belonging:</strong> Bharat Mata (Abanindranath Tagore), folklore, Swaraj flag, history reinterpretation.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                <p class="font-bold text-amber-900 mb-1">⚠️ CBSE Exam Traps</p>
+                                <ul class="list-disc pl-4 space-y-1 text-amber-950">
+                                    <li><strong>Calcutta Session (Sep 1920)</strong> convinced leaders; <strong>Nagpur Session (Dec 1920)</strong> adopted NCO.</li>
+                                    <li>Rich peasants wanted revenue cuts; poor peasants wanted unpaid rent remitted; Dalits sought empowerment via reservation.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                `
+            },
+            // CLASS 11
+            {
+                classLevel: '11',
+                subject: 'Physics',
+                chapter: 'Chapter 3: Motion in a Straight Line',
+                tag: 'Equations of Motion',
+                summary: 'Uniformly accelerated motion equations for numerical problem solving.',
+                points: [
+                    'v = u + at',
+                    's = ut + ½at²',
+                    'v² - u² = 2as',
+                    'Distance in nth second: sₙ = u + (a/2)(2n - 1)'
+                ]
+            },
+            {
+                classLevel: '11',
+                subject: 'Chemistry',
+                chapter: 'Chapter 2: Structure of Atom',
+                tag: 'Key Formulas',
+                summary: 'Quantum relations and Bohr’s model essentials.',
+                points: [
+                    'Energy of photon: E = hν = hc / λ',
+                    'de Broglie wavelength: λ = h / (mv)',
+                    'Heisenberg Uncertainty: Δx · Δp ≥ h / 4π'
+                ]
+            },
+            {
+                classLevel: '11',
+                subject: 'Biology',
+                chapter: 'Chapter 8: Cell — The Unit of Life',
+                tag: 'Quick Notes',
+                summary: 'Key organelles and their primary functions.',
+                points: [
+                    'Mitochondria: Powerhouse of the cell (site of aerobic respiration & ATP).',
+                    'Ribosomes: Non-membrane bound organelles for protein synthesis.',
+                    'Lysosomes: Contain hydrolytic enzymes (suicidal bags).'
+                ]
+            },
+            {
+                classLevel: '11',
+                subject: 'Maths',
+                chapter: 'Chapter 1: Sets & Functions',
+                tag: 'Core Rules',
+                summary: 'Important set union, intersection, and cardinality formulas.',
+                points: [
+                    'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)',
+                    'De Morgan’s Laws: (A ∪ B)′ = A′ ∩ B′',
+                    'Number of subsets of a set with n elements = 2ⁿ'
+                ]
+            },
+            // CLASS 12
+            {
+                classLevel: '12',
+                subject: 'Physics',
+                chapter: 'Chapter 1: Electric Charges & Fields',
+                tag: 'Board Important',
+                summary: 'Electrostatics laws and electric dipole formulas.',
+                points: [
+                    'Coulomb’s Law: F = (1 / 4πε₀) · (q₁q₂ / r²)',
+                    'Gauss’s Law: Φ = ∮ E · dA = q_enclosed / ε₀',
+                    'Torque on an electric dipole: τ = pE sin θ'
+                ]
+            },
+            {
+                classLevel: '12',
+                subject: 'Chemistry',
+                chapter: 'Chapter 2: Solutions',
+                tag: 'Colligative Properties',
+                summary: 'Concentration terms and dilute solution laws.',
+                points: [
+                    'Molarity (M) = Moles of solute / Volume of solution (in L)',
+                    'Raoult’s Law: P₁ = P₁° × x₁',
+                    'Elevation in boiling point: ΔTb = Kb · m'
+                ]
+            },
+            {
+                classLevel: '12',
+                subject: 'Biology',
+                chapter: 'Chapter 6: Molecular Basis of Inheritance',
+                tag: 'High Yield',
+                summary: 'Central dogma and DNA replication basics.',
+                points: [
+                    'Central Dogma: DNA → (Transcription) → mRNA → (Translation) → Protein.',
+                    'Chargaff’s Rule: In dsDNA, Adenine = Thymine and Guanine = Cytosine.',
+                    'DNA replication is semi-conservative (proved by Meselson & Stahl).'
+                ]
+            },
+            {
+                classLevel: '12',
+                subject: 'Maths',
+                chapter: 'Chapter 7: Integrals',
+                tag: 'Formula Sheet',
+                summary: 'Essential standard integration formulas for board exams.',
+                points: [
+                    '∫ xⁿ dx = xⁿ⁺¹ / (n + 1) + C  (n ≠ −1)',
+                    '∫ (1 / x) dx = ln|x| + C',
+                    '∫ eˣ dx = eˣ + C',
+                    '∫ sin x dx = −cos x + C  |  ∫ cos x dx = sin x + C'
+                ]
+            }
+        ];
+
+        const badgeColors = {
+            Science: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+            Maths: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+            English: 'bg-amber-50 text-amber-900 border-amber-200',
+            Hindi: 'bg-orange-50 text-orange-900 border-orange-200',
+            'Social Science': 'bg-purple-50 text-purple-800 border-purple-200',
+            Physics: 'bg-blue-50 text-blue-800 border-blue-200',
+            Chemistry: 'bg-teal-50 text-teal-800 border-teal-200',
+            Biology: 'bg-emerald-50 text-emerald-800 border-emerald-200'
+        };
+
+        const subjectsByClass = {
+            '10': ['Science', 'Maths', 'English', 'Hindi', 'Social Science'],
+            '11': ['Physics', 'Chemistry', 'Biology', 'Maths'],
+            '12': ['Physics', 'Chemistry', 'Biology', 'Maths']
+        };
+
+        let activeClass = '10';
+        let activeSubject = 'All';
+
+        function renderSubjectFilterPills() {
+            const container = document.getElementById('subjectFilterContainer');
+            const subjects = subjectsByClass[activeClass] || [];
+            container.innerHTML = subjects.map(subj => {
+                const isActive = activeSubject === subj;
+                const cls = isActive
+                    ? 'subject-pill px-4 py-2 rounded-full text-sm font-medium transition-colors bg-indigo-900 text-white'
+                    : 'subject-pill px-4 py-2 rounded-full text-sm font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200';
+                return `<button onclick="setSubject('${subj}')" data-subject="${subj}" class="${cls}">${subj}</button>`;
+            }).join('');
+
+            const allBtn = document.querySelector('.subject-pill[data-subject="All"]');
+            if (allBtn) {
+                allBtn.className = activeSubject === 'All'
+                    ? 'subject-pill px-4 py-2 rounded-full text-sm font-medium transition-colors bg-indigo-900 text-white'
+                    : 'subject-pill px-4 py-2 rounded-full text-sm font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200';
+            }
+        }
+
+        // Render Notes Grid
+        function renderNotes() {
+            renderSubjectFilterPills();
+            const grid = document.getElementById('notesGrid');
+            const filtered = notesData.filter(note => {
+                const matchClass = note.classLevel === activeClass;
+                const matchSubject = activeSubject === 'All' || note.subject === activeSubject;
+                return matchClass && matchSubject;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">No notes found for this filter yet.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(note => {
+                const isInteractive = Boolean(note.fullContent);
+                const featuredClasses = note.featured
+                    ? 'md:col-span-2 bg-gradient-to-br from-emerald-50/90 via-white to-white border-emerald-300 ring-1 ring-emerald-200/70 shadow-sm'
+                    : 'bg-slate-50/70 border-slate-200';
+                return `
+                <article ${isInteractive ? `onclick="openReaderModal('${note.id}')"` : ''} class="${featuredClasses} rounded-2xl border p-6 hover:bg-white hover:shadow-md transition-all ${isInteractive ? 'cursor-pointer group' : ''}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border ${badgeColors[note.subject] || 'bg-slate-100 text-slate-800 border-slate-200'}">
+                                Class ${note.classLevel} • ${note.subject}
+                            </span>
+                            ${note.featured ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white">★ Full Chapter</span>` : ''}
+                        </div>
+                        <span class="text-xs font-medium text-slate-500">${note.tag}</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 ${isInteractive ? 'group-hover:text-emerald-800 transition-colors' : ''}">${note.chapter}</h3>
+                    <p class="mt-1.5 text-sm text-slate-600">${note.summary}</p>
+                    <ul class="mt-4 space-y-2 border-t border-slate-200/80 pt-4">
+                        ${note.points.map(point => `
+                            <li class="flex items-start gap-2.5 text-sm text-slate-800">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full ${note.featured ? 'bg-emerald-600' : 'bg-indigo-600'} shrink-0"></span>
+                                <span class="leading-relaxed font-medium">${point}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    ${isInteractive ? `
+                        <div class="mt-5 pt-4 border-t border-emerald-200/70 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500">Open full chapter reader with mini-points &amp; exam traps</span>
+                            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-semibold group-hover:bg-emerald-800 transition-colors">
+                                Read Full Chapter
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    ` : ''}
+                </article>
+            `;
+            }).join('');
+        }
+
+        // Open Full-Chapter Reader Modal
+        function openReaderModal(noteId) {
+            const note = notesData.find(n => n.id === noteId);
+            if (!note || !note.fullContent) return;
+
+            document.getElementById('modalBadge').className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeColors[note.subject] || 'bg-slate-100 text-slate-800 border-slate-200'}`;
+            document.getElementById('modalBadge').textContent = `Class ${note.classLevel} • ${note.subject}`;
+            document.getElementById('modalTag').textContent = note.tag;
+            document.getElementById('modalTitle').textContent = note.chapter;
+            document.getElementById('modalBody').innerHTML = note.fullContent;
+
+            const modal = document.getElementById('readerModal');
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        // Close Full-Chapter Reader Modal
+        function closeReaderModal() {
+            const modal = document.getElementById('readerModal');
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeReaderModal();
+        });
+
+        // Switch Class Tab
+        function setClass(level) {
+            activeClass = level;
+            activeSubject = 'All';
+            document.querySelectorAll('.class-tab').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-900', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`tab-${level}`);
+            activeBtn.classList.add('bg-white', 'text-indigo-900', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600');
+            renderNotes();
+        }
+
+        // Switch Subject Pill
+        function setSubject(subject) {
+            activeSubject = subject;
+            renderNotes();
+        }
+
+        // Jump from Subject Card to Notes Section
+        function selectSubjectAndScroll(subject) {
+            const validSubjects = subjectsByClass[activeClass] || [];
+            if (!validSubjects.includes(subject) && activeClass === '10') {
+                if (subject === 'Biology') {
+                    setSubject('Science');
+                } else {
+                    setClass('11');
+                    setSubject(subject);
+                }
+            } else {
+                setSubject(subject);
+            }
+            document.getElementById('notes').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Copy Email using execCommand fallback for iFrame safety
+        function copyEmail() {
+            const email = 'satwikrajput229@gmail.com';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email copied: satwikrajput229@gmail.com');
+            } catch (err) {
+                showToast('Please copy manually: ' + email);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Handle Contact Form UI Submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            event.target.reset();
+            showToast(`Thanks ${name}! Your message has been recorded.`);
+        }
+
+        // Show Toast Notification
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3000);
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        // Initial Render
+        renderNotes();
+    </script>
+</body>
+</html>
+```

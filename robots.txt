@@ -1,0 +1,3 @@
+user- agent: *
+disallow
+sidemap:https://satwikrajput229-del.github.io/Notes/
